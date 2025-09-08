@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧車牌辨識系統</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-camera"></i>
+                    <h1>智慧車牌辨識系統</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">首頁</a>
+                    <a href="admin.html" class="nav-link">管理後台</a>
+                    <a href="#about" class="nav-link">關於我們</a>
+                    <a href="#contact" class="nav-link">聯絡我們</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-card">
+                    <div class="search-header">
+                        <h2>查詢違規記錄</h2>
+                        <p>輸入您的車牌號碼查看相關的違規照片和記錄</p>
+                    </div>
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label for="plateNumber">車牌號碼</label>
+                            <input type="text" id="plateNumber" placeholder="例如: ABC-1234" maxlength="10">
+                        </div>
+                        <button id="searchBtn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                            查詢記錄
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>搜尋中...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2>查詢結果</h2>
+                    <span id="resultCount" class="result-count">共找到 0 筆記錄</span>
+                </div>
+                <div id="resultsContainer" class="results-container">
+                    <!-- 結果將動態插入這裡 -->
+                </div>
+                <div id="noResults" class="no-results hidden">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>未找到違規記錄</h3>
+                    <p>恭喜！此車牌號碼目前沒有違規記錄。</p>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="featuresSection" class="features-section">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3>即時拍攝</h3>
+                        <p>使用樹莓派5配合高清攝像頭，24小時即時監控和拍攝</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>智慧辨識</h3>
+                        <p>先進的AI車牌辨識技術，準確率高達99%以上</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>雲端儲存</h3>
+                        <p>所有照片和記錄安全儲存在雲端，隨時隨地可查詢</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 智慧車牌辨識系統. 版權所有.</p>
+                <p>如有疑問請聯絡客服：support@example.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Image View -->
+    <div id="imageModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modalImage" src="/placeholder.svg" alt="違規照片">
+            <div id="modalInfo" class="modal-info"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
